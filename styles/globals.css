@@ -1,0 +1,130 @@
+:root {
+  /* Color tokens (dark theme as primary) */
+  --bg: #02050a;
+  --surface: #071c35;
+  --primary: #167dff;
+  --secondary: #53a7ff;
+  --accent-red: #e53935;
+  --accent-orange: #ff8f00;
+  --white: #ffffff;
+  --muted: #94a3b8;
+
+  /* Spacing scale (8px base) */
+  --space-xs: 4px;
+  --space-sm: 8px;
+  --space-md: 16px;
+  --space-lg: 24px;
+  --space-xl: 40px;
+
+  /* Radii */
+  --radius-sm: 6px;
+  --radius-md: 12px;
+  --radius-lg: 18px;
+
+  /* Shadows */
+  --shadow-sm: 0 1px 3px rgba(2, 5, 10, 0.5);
+  --shadow-md: 0 6px 24px rgba(2, 5, 10, 0.6);
+
+  /* Animation */
+  --anim-fast: 150ms;
+  --anim-medium: 300ms;
+  --anim-slow: 600ms;
+
+  /* Type scale */
+  --type-xs: 12px;
+  --type-sm: 14px;
+  --type-base: 16px;
+  --type-lg: 20px;
+  --type-xl: 28px;
+  --type-2xl: 36px;
+}
+
+/* Basic reset */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#__next {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: InterVariable, ui-sans-serif, system-ui, -apple-system, "Segoe UI",
+    Roboto, "Helvetica Neue", Arial;
+  background: linear-gradient(180deg, var(--bg) 0%, #03060c 100%);
+  color: var(--white);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+  line-height: 1.45;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Typography helpers */
+h1, h2, h3, h4 {
+  margin: 0;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+p {
+  margin: 0;
+  color: var(--muted);
+}
+
+/* Utility containers */
+.container {
+  width: 100%;
+  max-width: 1200px;
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: 20px;
+  padding-right: 20px;
+}
+
+/* Scrollbar styling */
+::-webkit-scrollbar {
+  width: 12px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.08);
+  border-radius: 999px;
+  border: 3px solid transparent;
+}
+
+/* Selection */
+::selection {
+  background: rgba(22, 125, 255, 0.18);
+  color: var(--white);
+}
+
+/* Background grid helper (subtle) */
+.bg-grid {
+  background-image: radial-gradient(rgba(255, 255, 255, 0.02) 1px, transparent 1px);
+  background-size: 28px 28px;
+}
+
+/* Glass effect helper */
+.glass {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.03), rgba(255, 255, 255, 0.02));
+  backdrop-filter: blur(6px);
+  border-radius: var(--radius-md);
+  border: 1px solid rgba(255, 255, 255, 0.04);
+}
+
+/* Gradient helper */
+.gradient-accent {
+  background: linear-gradient(90deg, var(--primary) 0%, var(--secondary) 100%);
+}
+
+/* Small helpers */
+.mb-xxl { margin-bottom: var(--space-xl); }
+.pt-lg { padding-top: var(--space-lg); }
