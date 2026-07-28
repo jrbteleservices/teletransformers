@@ -4,6 +4,30 @@ import { ThemeProvider } from '../components/ui/ThemeProvider';
 import Layout from '../components/layout/Layout';
 import { SITE } from '../constants/site';
 
+// Fonts
+import { Space_Grotesk, Inter, IBM_Plex_Mono } from 'next/font/google';
+
+const spaceGrotesk = Space_Grotesk({
+  subsets: ['latin'],
+  weight: ['300', '400', '500', '600', '700'],
+  variable: '--font-space-grotesk',
+  display: 'swap'
+});
+
+const inter = Inter({
+  subsets: ['latin'],
+  weight: ['300', '400', '500', '600', '700', '800'],
+  variable: '--font-inter',
+  display: 'swap'
+});
+
+const ibmPlex = IBM_Plex_Mono({
+  subsets: ['latin'],
+  weight: ['400', '600'],
+  variable: '--font-ibm-plex-mono',
+  display: 'swap'
+});
+
 export const metadata: Metadata = {
   title: {
     default: SITE.title,
@@ -38,7 +62,7 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en">
+    <html lang="en" className={`${spaceGrotesk.variable} ${inter.variable} ${ibmPlex.variable}`}>
       <body>
         <ThemeProvider>
           <Layout>{children}</Layout>
